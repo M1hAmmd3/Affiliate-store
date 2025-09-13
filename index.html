@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الأفلييت | Affiliate Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+            --gray: #64748b;
+            --dark-gray: #334155;
+            --success-color: #10b981;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            font-size: 18px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo::before {
+            content: "🛒";
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+            align-items: center;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-item a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            position: relative;
+        }
+
+        .nav-item a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .language-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .language-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--light-gray), var(--white));
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 1.5rem 3rem;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 6rem 0;
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 4rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--light-gray), #e2e8f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--gray);
+        }
+
+        .product-info {
+            padding: 2.5rem;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .affiliate-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            display: block;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .affiliate-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Banner Ad Styles */
+        .ad-banner {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .ad-banner img {
+            max-width: 100%;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .ad-banner img:hover {
+            transform: scale(1.02);
+        }
+
+        .text-ad {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 2rem 0;
+            font-size: 1.2rem;
+            text-align: center;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .text-ad a {
+            color: var(--primary-color);
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .text-ad a:hover {
+            border-bottom-color: var(--primary-color);
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 6rem 0;
+            background-color: var(--light-gray);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .category-card {
+            background: var(--white);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .category-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--dark-gray), #1e293b);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 2rem;
+                padding: 0 2rem;
+            }
+
+            .nav-menu {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container, .hero-container {
+                padding: 0 2rem;
+            }
+        }
+
+        /* Language Specific Styles */
+        body[dir="ltr"] .nav-container {
+            flex-direction: row-reverse;
+        }
+
+        body[dir="ltr"] .hero,
+        body[dir="ltr"] .products-section,
+        body[dir="ltr"] .categories-section {
+            text-align: left;
+        }
+
+        body[dir="ltr"] .section-title {
+            text-align: center;
+        }
+
+        /* Animation Classes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .product-card:hover .product-image {
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        .category-card:hover .category-icon {
+            animation: pulse 0.6s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo" id="logo">متجر الأفلييت</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" id="nav-home">الرئيسية</a></li>
+                <li class="nav-item"><a href="#products" id="nav-products">المنتجات</a></li>
+                <li class="nav-item"><a href="#categories" id="nav-categories">الفئات</a></li>
+                <li class="nav-item"><a href="#contact" id="nav-contact">اتصل بنا</a></li>
+            </ul>
+            <button class="language-toggle" onclick="toggleLanguage()" id="lang-toggle">English</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <h1 id="hero-title">أفضل العروض والمنتجات المختارة بعناية</h1>
+            <p id="hero-description">اكتشف مجموعة رائعة من المنتجات عالية الجودة بأسعار مميزة. نختار لك أفضل العروض من أشهر المتاجر العالمية.</p>
+            <a href="#products" class="cta-button" id="cta-button">تصفح المنتجات</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title" id="products-title">المنتجات المميزة</h2>
+            
+            <!-- إعلان بانر -->
+            <div class="ad-banner">
+                <a href="ضع_هنا_رابطك_التابع" target="_blank">
+                    <img src="https://via.placeholder.com/800x200/2563eb/ffffff?text=إعلان+بانر" alt="اشترِ المنتج">
+                </a>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- منتج 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span>💻</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title" id="product-1-title">لابتوب عالي الأداء</h3>
+                        <p class="product-description" id="product-1-desc">لابتوب مثالي للعمل والألعاب مع مواصفات ممتازة وسرعة فائقة</p>
+                        <div class="product-price">$999</div>
+                        <a href="ضع_هنا_رابط_اللابتوب" target="_blank" class="affiliate-button" id="buy-now-1">اشتري الآن</a>
+                    </div>
+                </div>
+
+                <!-- منتج 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span>🎧</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title" id="product-2-title">سماعات لاسلكية</h3>
+                        <p class="product-description" id="product-2-desc">سماعات عالية الجودة مع إلغاء الضوضاء وبطارية تدوم طويلاً</p>
+                        <div class="product-price">$199</div>
+                        <a href="ضع_هنا_رابط_السماعات" target="_blank" class="affiliate-button" id="buy-now-2">اشتري الآن</a>
+                    </div>
+                </div>
+
+                <!-- منتج 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span>📱</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title" id="product-3-title">هاتف ذكي متطور</h3>
+                        <p class="product-description" id="product-3-desc">آخر إصدار بكاميرا احترافية وأداء سريع ومساحة تخزين كبيرة</p>
+                        <div class="product-price">$799</div>
+                        <a href="ضع_هنا_رابط_الهاتف" target="_blank" class="affiliate-button" id="buy-now-3">اشتري الآن</a>
+                    </div>
+                </div>
+
+                <!-- منتج 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span>⌚</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title" id="product-4-title">ساعة ذكية رياضية</h3>
+                        <p class="product-description" id="product-4-desc">تتبع اللياقة البدنية مع مراقبة الصحة على مدار الساعة</p>
+                        <div class="product-price">$299</div>
+                        <a href="ضع_هنا_رابط_الساعة" target="_blank" class="affiliate-button" id="buy-now-4">اشتري الآن</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إعلان نصي -->
+            <div class="text-ad">
+                <p id="text-ad-content">
+                    احصل على أفضل العروض والخصومات الحصرية من خلال <a href="ضع_هنا_رابطك_التابع_الخاص" target="_blank">هذا الرابط المميز</a> واستمتع بتجربة تسوق رائعة!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <h2 class="section-title" id="categories-title">فئات المنتجات</h2>
+            <div class="categories-grid" id="categories-grid">
+                <!-- Categories will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 id="footer-about-title">حول الموقع</h3>
+                <p id="footer-about-text">منصة تسوق موثوقة تقدم أفضل المنتجات بأسعار تنافسية من أشهر المتاجر العالمية.</p>
+            </div>
+            <div class="footer-section">
+                <h3 id="footer-links-title">روابط سريعة</h3>
+                <ul>
+                    <li><a href="#home" id="footer-home">الرئيسية</a></li>
+                    <li><a href="#products" id="footer-products">المنتجات</a></li>
+                    <li><a href="#categories" id="footer-categories">الفئات</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 id="footer-support-title">الدعم</h3>
+                <ul>
+                    <li><a href="#contact" id="footer-contact">اتصل بنا</a></li>
+                    <li><a href="#" id="footer-faq">الأسئلة الشائعة</a></li>
+                    <li><a href="#" id="footer-help">المساعدة</a></li>
+                    <li><a href="#" id="footer-privacy">سياسة الخصوصية</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 id="footer-connect-title">تواصل معنا</h3>
+                <ul>
+                    <li><a href="mailto:info@example.com" id="footer-email">info@example.com</a></li>
+                    <li><a href="tel:+1234567890" id="footer-phone">+123 456 7890</a></li>
+                    <li><a href="#" id="footer-social">وسائل التواصل الاجتماعي</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p id="footer-copyright">© 2025 متجر الأفلييت. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language translations
+        const translations = {
+            ar: {
+                dir: 'rtl',
+                lang: 'ar',
+                logo: 'متجر الأفلييت',
+                navHome: 'الرئيسية',
+                navProducts: 'المنتجات',
+                navCategories: 'الفئات',
+                navContact: 'اتصل بنا',
+                langToggle: 'English',
+                heroTitle: 'أفضل العروض والمنتجات المختارة بعناية',
+                heroDescription: 'اكتشف مجموعة رائعة من المنتجات عالية الجودة بأسعار مميزة. نختار لك أفضل العروض من أشهر المتاجر العالمية.',
+                ctaButton: 'تصفح المنتجات',
+                productsTitle: 'المنتجات المميزة',
+                categoriesTitle: 'فئات المنتجات',
+                product1Title: 'لابتوب عالي الأداء',
+                product1Desc: 'لابتوب مثالي للعمل والألعاب مع مواصفات ممتازة وسرعة فائقة',
+                product2Title: 'سماعات لاسلكية',
+                product2Desc: 'سماعات عالية الجودة مع إلغاء الضوضاء وبطارية تدوم طويلاً',
+                product3Title: 'هاتف ذكي متطور',
+                product3Desc: 'آخر إصدار بكاميرا احترافية وأداء سريع ومساحة تخزين كبيرة',
+                product4Title: 'ساعة ذكية رياضية',
+                product4Desc: 'تتبع اللياقة البدنية مع مراقبة الصحة على مدار الساعة',
+                buyNow: 'اشتري الآن',
+                textAdContent: 'احصل على أفضل العروض والخصومات الحصرية من خلال <a href="ضع_هنا_رابطك_التابع_الخاص" target="_blank">هذا الرابط المميز</a> واستمتع بتجربة تسوق رائعة!',
+                footerAboutTitle: 'حول الموقع',
+                footerAboutText: 'منصة تسوق موثوقة تقدم أفضل المنتجات بأسعار تنافسية من أشهر المتاجر العالمية.',
+                footerLinksTitle: 'روابط سريعة',
+                footerHome: 'الرئيسية',
+                footerProducts: 'المنتجات',
+                footerCategories: 'الفئات',
+                footerSupportTitle: 'الدعم',
+                footerContact: 'اتصل بنا',
+                footerFaq: 'الأسئلة الشائعة',
+                footerHelp: 'المساعدة',
+                footerPrivacy: 'سياسة الخصوصية',
+                footerConnectTitle: 'تواصل معنا',
+                footerEmail: 'info@example.com',
+                footerPhone: '+123 456 7890',
+                footerSocial: 'وسائل التواصل الاجتماعي',
+                footerCopyright: '© 2025 متجر الأفلييت. جميع الحقوق محفوظة.',
+                categories: [
+                    { title: 'الإلكترونيات', description: 'أجهزة ذكية وتكنولوجيا متطورة', icon: '⚡' },
+                    { title: 'الأزياء', description: 'أحدث صيحات الموضة والأناقة', icon: '👗' },
+                    { title: 'المنزل والحديقة', description: 'كل ما تحتاجه لبيت مريح وجميل', icon: '🏠' },
+                    { title: 'الرياضة واللياقة', description: 'أدوات ومعدات رياضية عالية الجودة', icon: '🏋️' },
+                    { title: 'الصحة والجمال', description: 'منتجات العناية والصحة الشخصية', icon: '💅' },
+                    { title: 'الكتب والتعليم', description: 'كتب ومواد تعليمية متنوعة', icon: '📚' }
+                ]
+            },
+            en: {
+                dir: 'ltr',
+                lang: 'en',
+                logo: 'Affiliate Store',
+                navHome: 'Home',
+                navProducts: 'Products',
+                navCategories: 'Categories',
+                navContact: 'Contact',
+                langToggle: 'العربية',
+                heroTitle: 'Best Deals and Carefully Selected Products',
+                heroDescription: 'Discover an amazing collection of high-quality products at great prices. We select the best offers from the world\'s leading stores.',
+                ctaButton: 'Browse Products',
+                productsTitle: 'Featured Products',
+                categoriesTitle: 'Product Categories',
+                product1Title: 'High-Performance Laptop',
+                product1Desc: 'Perfect laptop for work and gaming with excellent specs and ultra-fast speed',
+                product2Title: 'Wireless Headphones',
+                product2Desc: 'High-quality headphones with noise cancellation and long-lasting battery',
+                product3Title: 'Advanced Smartphone',
+                product3Desc: 'Latest release with professional camera, fast performance, and large storage',
+                product4Title: 'Sports Smartwatch',
+                product4Desc: 'Fitness tracking with 24/7 health monitoring',
+                buyNow: 'Buy Now',
+                textAdContent: 'Get the best deals and exclusive discounts through <a href="ضع_هنا_رابطك_التابع_الخاص" target="_blank">this special link</a> and enjoy an amazing shopping experience!',
+                footerAboutTitle: 'About Us',
+                footerAboutText: 'A trusted shopping platform offering the best products at competitive prices from world-famous stores.',
+                footerLinksTitle: 'Quick Links',
+                footerHome: 'Home',
+                footerProducts: 'Products',
+                footerCategories: 'Categories',
+                footerSupportTitle: 'Support',
+                footerContact: 'Contact Us',
+                footerFaq: 'FAQ',
+                footerHelp: 'Help',
+                footerPrivacy: 'Privacy Policy',
+                footerConnectTitle: 'Connect With Us',
+                footerEmail: 'info@example.com',
+                footerPhone: '+123 456 7890',
+                footerSocial: 'Social Media',
+                footerCopyright: '© 2025 Affiliate Store. All Rights Reserved.',
+                categories: [
+                    { title: 'Electronics', description: 'Smart devices and advanced technology', icon: '⚡' },
+                    { title: 'Fashion', description: 'Latest fashion trends and elegance', icon: '👗' },
+                    { title: 'Home & Garden', description: 'Everything you need for a comfortable and beautiful home', icon: '🏠' },
+                    { title: 'Sports & Fitness', description: 'High-quality sports tools and equipment', icon: '🏋️' },
+                    { title: 'Health & Beauty', description: 'Personal care and health products', icon: '💅' },
+                    { title: 'Books & Education', description: 'Various books and educational materials', icon: '📚' }
+                ]
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const t = translations[currentLang];
+            
+            // Update document attributes
+            document.documentElement.lang = t.lang;
+            document.body.dir = t.dir;
+            
+            // Helper function to safely update element content
+            function safeUpdateContent(id, content) {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.textContent = content;
+                }
+            }
+
+            function safeUpdateHTML(id, content) {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.innerHTML = content;
+                }
+            }
+            
+            // Update navigation and content
+            safeUpdateContent('logo', t.logo);
+            safeUpdateContent('nav-home', t.navHome);
+            safeUpdateContent('nav-products', t.navProducts);
+            safeUpdateContent('nav-categories', t.navCategories);
+            safeUpdateContent('nav-contact', t.navContact);
+            safeUpdateContent('lang-toggle', t.langToggle);
+            
+            // Update hero section
+            safeUpdateContent('hero-title', t.heroTitle);
+            safeUpdateContent('hero-description', t.heroDescription);
+            safeUpdateContent('cta-button', t.ctaButton);
+            
+            // Update section titles
+            safeUpdateContent('products-title', t.productsTitle);
+            safeUpdateContent('categories-title', t.categoriesTitle);
+            
+            // Update product content
+            safeUpdateContent('product-1-title', t.product1Title);
+            safeUpdateContent('product-1-desc', t.product1Desc);
+            safeUpdateContent('product-2-title', t.product2Title);
+            safeUpdateContent('product-2-desc', t.product2Desc);
+            safeUpdateContent('product-3-title', t.product3Title);
+            safeUpdateContent('product-3-desc', t.product3Desc);
+            safeUpdateContent('product-4-title', t.product4Title);
+            safeUpdateContent('product-4-desc', t.product4Desc);
+            
+            // Update buy now buttons
+            safeUpdateContent('buy-now-1', t.buyNow);
+            safeUpdateContent('buy-now-2', t.buyNow);
+            safeUpdateContent('buy-now-3', t.buyNow);
+            safeUpdateContent('buy-now-4', t.buyNow);
+            
+            // Update text ad
+            safeUpdateHTML('text-ad-content', t.textAdContent);
+            
+            // Update footer
+            safeUpdateContent('footer-about-title', t.footerAboutTitle);
+            safeUpdateContent('footer-about-text', t.footerAboutText);
+            safeUpdateContent('footer-links-title', t.footerLinksTitle);
+            safeUpdateContent('footer-home', t.footerHome);
+            safeUpdateContent('footer-products', t.footerProducts);
+            safeUpdateContent('footer-categories', t.footerCategories);
+            safeUpdateContent('footer-support-title', t.footerSupportTitle);
+            safeUpdateContent('footer-contact', t.footerContact);
+            safeUpdateContent('footer-faq', t.footerFaq);
+            safeUpdateContent('footer-help', t.footerHelp);
+            safeUpdateContent('footer-privacy', t.footerPrivacy);
+            safeUpdateContent('footer-connect-title', t.footerConnectTitle);
+            safeUpdateContent('footer-email', t.footerEmail);
+            safeUpdateContent('footer-phone', t.footerPhone);
+            safeUpdateContent('footer-social', t.footerSocial);
+            safeUpdateContent('footer-copyright', t.footerCopyright);
+            
+            // Regenerate categories
+            generateCategories();
+        }
+
+        function generateCategories() {
+            const t = translations[currentLang];
+            const categoriesGrid = document.getElementById('categories-grid');
+            
+            if (!categoriesGrid) return;
+            
+            categoriesGrid.innerHTML = '';
+            
+            t.categories.forEach(category => {
+                const categoryCard = document.createElement('div');
+                categoryCard.className = 'category-card';
+                categoryCard.innerHTML = `
+                    <div class="category-icon">${category.icon}</div>
+                    <h3 class="category-title">${category.title}</h3>
+                    <p class="category-description">${category.description}</p>
+                `;
+                categoriesGrid.appendChild(categoryCard);
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Initialize language
+            updateLanguage();
+            
+            // Add scroll effect to header
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('.header');
+                if (header) {
+                    if (window.scrollY > 100) {
+                        header.style.background = 'linear-gradient(135deg, rgba(37, 99, 235, 0.95), rgba(30, 64, 175, 0.95))';
+                        header.style.backdropFilter = 'blur(10px)';
+                    } else {
+                        header.style.background = 'linear-gradient(135deg, var(--primary-color), var(--secondary-color))';
+                        header.style.backdropFilter = 'none';
+                    }
+                }
+            });
+
+            // Add loading animation
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+
+            // Add intersection observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.transform = 'translateY(0)';
+                        entry.target.style.opacity = '1';
+                    }
+                });
+            }, observerOptions);
+
+            // Add animation classes to cards
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.product-card, .category-card');
+                cards.forEach((card, index) => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.transitionDelay = `${index * 0.1}s`;
+                    observer.observe(card);
+                });
+            }, 500);
+        });
+
+        // Add some additional CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInFromTop {
+                from {
+                    opacity: 0;
+                    transform: translateY(-50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes slideInFromBottom {
+                from {
+                    opacity: 0;
+                    transform: translateY(50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .header {
+                animation: slideInFromTop 0.8s ease-out;
+            }
+
+            .hero {
+                animation: slideInFromBottom 1s ease-out 0.2s both;
+            }
+
+            .nav-item a {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .nav-item a::after {
+                content: '';
+                position: absolute;
+                bottom: -3px;
+                left: 0;
+                width: 0;
+                height: 3px;
+                background-color: rgba(255, 255, 255, 0.8);
+                transition: width 0.3s ease;
+                border-radius: 2px;
+            }
+
+            .nav-item a:hover::after {
+                width: 100%;
+            }
+
+            /* Enhanced mobile responsiveness */
+            @media (max-width: 640px) {
+                .hero h1 {
+                    font-size: 2.5rem;
+                }
+                
+                .section-title {
+                    font-size: 2rem;
+                }
+                
+                .products-grid {
+                    grid-template-columns: 1fr;
+                    gap: 2rem;
+                }
+                
+                .categories-grid {
+                    grid-template-columns: 1fr;
+                    gap: 2rem;
+                }
+                
+                .nav-menu {
+                    gap: 1.5rem;
+                }
+                
+                .nav-item a {
+                    padding: 0.75rem 1rem;
+                    font-size: 1rem;
+                }
+
+                .ad-banner img {
+                    height: auto;
+                    max-height: 150px;
+                }
+            }
+
+            /* Affiliate link hover effects */
+            .affiliate-button {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .affiliate-button::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+                transition: left 0.5s ease;
+            }
+
+            .affiliate-button:hover::before {
+                left: 100%;
+            }
+
+            /* Banner ad animations */
+            .ad-banner {
+                overflow: hidden;
+                border-radius: 1rem;
+            }
+
+            .text-ad {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .text-ad::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -5px;
+                width: 5px;
+                height: 100%;
+                background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+                transition: width 0.3s ease;
+            }
+
+            .text-ad:hover::before {
+                width: 8px;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
